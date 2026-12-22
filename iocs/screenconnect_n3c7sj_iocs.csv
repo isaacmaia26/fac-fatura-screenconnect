@@ -1,0 +1,23 @@
+type,value,context,confidence
+domain,arianapart.screenconnect.com,Attacker's ScreenConnect web server (installer download),high
+url,https://arianapart.screenconnect.com/Bin/ScreenConnect.ClientSetup.exe?e=Access&y=Guest&c=FAC-factura-brindar.ocasiao1&c=FAC-factura-brindar.ocasiao1&c=FAC-factura-brindar.ocasiao1&c=FAC-factura-brindar.ocasiao1&c=&c=&c=&c=,Download link in the phishing email,high
+domain,instance-n3c7sj-relay.screenconnect.com,Relay / C2 of the instance (port 443),high
+email,brindarocasiao@gmail.com,Phishing sender (impersonates a real company),high
+email_subject,FAC-FATURA - Documento Eletrónico,Email subject,high
+string,270000834010082026/PTREC,Fake document number in the lure,medium
+string,FAC-factura-brindar.ocasiao1,Custom property (c=) of the campaign,high
+sha256,c84615bfca83ebf85c4e48ee2ded23841046f5eaeaab7867d9b601961d6efdf0,ScreenConnect.ClientSetup.exe (12.25 MB; VT 13/66),high
+md5,ba82759acb28a15b6e95f0e0b5b27b6f,ScreenConnect.ClientSetup.exe,high
+sha1,7519d511543f2a220cc0d2bc2eb5cfe1d2d62b78,ScreenConnect.ClientSetup.exe,high
+authentihash,6e046435e0637694d5c67ca00c50f5ad30f224c0185c4659113e313ac693c8f5,ScreenConnect.ClientSetup.exe,high
+string,5c482817c9fc6b63,ScreenConnect instance ID,high
+service,ScreenConnect Client (5c482817c9fc6b63),Windows service name,high
+url_scheme,sc-5c482817c9fc6b63,URL handler (HKCR),high
+clsid,{6FF59A85-BC37-4CD4-4667-964A6159B2FD},Credential Provider (HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers),high
+path,C:\Program Files (x86)\ScreenConnect Client (5c482817c9fc6b63)\,Installation folder (product default),medium
+registry,HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot\Network\ScreenConnect Client (5c482817c9fc6b63),Runs in Safe Mode with networking,high
+sha256,a9fffebac146c2a1216fe75858fa0a2c0fd31a916dc86a6904161817af9bbeb5,system.config of this instance,high
+msi_product_code,{2DE1EF8B-E371-1F06-1C6C-C38B62B4C3F3},MSI product code observed in the lab (confirm per host),medium
+path,%LOCALAPPDATA%\Temp\ScreenConnect\26.7.9.9792\5c482817c9fc6b63\ScreenConnect.ClientSetup.msi,MSI dropped by the bootstrapper (lab),high
+registry,HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Authentication Packages,Value gains ...\ScreenConnect Client (5c482817c9fc6b63)\ScreenConnect.WindowsAuthenticationPackage.dll (lab),high
+eventlog,Application / ScreenConnect / 20,Message contains relay://instance-n3c7sj-relay.screenconnect.com:443/ (lab),high
